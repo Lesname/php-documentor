@@ -41,6 +41,9 @@ use ReflectionNamedType;
 use Traversable;
 use LesDocumentor\Route\Document\Property\Exception\InvalidResponseCode;
 
+/**
+ * @psalm-mutable
+ */
 final class LesRouteDocumentor implements RouteDocumentor
 {
     private ?RouteInputDocumentor $routeInputDocumentor = null;
@@ -53,6 +56,8 @@ final class LesRouteDocumentor implements RouteDocumentor
      * @throws TooShort
      * @throws MissingAttribute
      * @throws ReflectionException
+     *
+     * @psalm-impure
      */
     #[Override]
     public function document(array $route): RouteDocument
@@ -61,6 +66,7 @@ final class LesRouteDocumentor implements RouteDocumentor
         assert(isset($route['resource']) && is_string($route['resource']));
         assert(isset($route['method']) && is_string($route['method']));
 
+        $method = Method::from(strtolower($route['method']));
         $deprecated = null;
 
         $routeAlternate = $route['alternate'] ?? null;
@@ -74,7 +80,8 @@ final class LesRouteDocumentor implements RouteDocumentor
         }
 
         return new RouteDocument(
-            Method::from(strtolower($route['method'])),
+            // @phpstan-ignore-next-line
+            $method,
             new Path($route['path']),
             new Resource($route['resource']),
             $deprecated,
@@ -85,6 +92,8 @@ final class LesRouteDocumentor implements RouteDocumentor
 
     /**
      * @return RouteInputDocumentor
+     *
+     * @psalm-external-mutation-free
      */
     public function getRouteInputDocumentor(): RouteInputDocumentor
     {
@@ -103,6 +112,8 @@ final class LesRouteDocumentor implements RouteDocumentor
      * @throws UnexpectedInput
      * @throws InvalidResponseCode
      * @throws MissingAttribute
+     *
+     * @psalm-impure
      */
     private function documentResponses(array $route): array
     {

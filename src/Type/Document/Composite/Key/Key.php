@@ -9,5 +9,8 @@ namespace LesDocumentor\Type\Document\Composite\Key;
  */
 interface Key
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function matches(string $value): bool;
 }

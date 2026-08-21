@@ -44,6 +44,8 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
 {
     /**
      * @psalm-assert-if-true class-string $input
+     *
+     * @psalm-impure
      */
     #[Override]
     public function canDocument(mixed $input): bool
@@ -57,6 +59,8 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      * @throws TooLong
      * @throws TooShort
      * @throws UnexpectedInput
+     *
+     * @psalm-impure
      */
     #[Override]
     public function document(mixed $input): TypeDocument
@@ -114,6 +118,8 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
 
     /**
      * @param class-string<BackedEnum> $class
+     *
+     * @psalm-mutation-free
      */
     protected function documentEnum(string $class): TypeDocument
     {
@@ -141,6 +147,8 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      *
      * @throws MissingAttribute
      * @throws ReflectionException
+     *
+     * @psalm-mutation-free
      */
     protected function documentNumberValueObject(string $class): TypeDocument
     {
@@ -168,6 +176,8 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      * @throws TooShort
      * @throws MissingAttribute
      * @throws ReflectionException
+     *
+     * @psalm-mutation-free
      */
     protected function documentStringValueObject(string $class): TypeDocument
     {
@@ -199,6 +209,8 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      * @throws UnexpectedInput
      * @throws MissingAttribute
      * @throws ReflectionException
+     *
+     * @psalm-impure
      */
     protected function documentSignatureValueValueObject(string $class): TypeDocument
     {
@@ -215,6 +227,8 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
 
     /**
      * @param class-string<AbstractDiscriminatorCompositeValueObject> $class
+     *
+     * @psalm-impure
      */
     protected function documentDiscriminatorComposite(string $class): TypeDocument
     {
@@ -235,6 +249,8 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
 
     /**
      * @param class-string $class
+     *
+     * @psalm-impure
      */
     abstract protected function documentClass(string $class): TypeDocument;
 }

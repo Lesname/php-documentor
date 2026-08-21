@@ -11,6 +11,9 @@ use LesDocumentor\Exception\AbstractException;
  */
 final class UnknownBuiltin extends AbstractException
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(public readonly string $type)
     {
         parent::__construct("Unknown builtin type {$type}");

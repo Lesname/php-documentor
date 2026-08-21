@@ -10,8 +10,14 @@ use LesDocumentor\Type\Document\CompositeTypeDocument;
 use LesDocumentor\Type\Document\TypeDocument;
 use LesDocumentor\Type\Document\Composite\Key\ExactKey;
 
+/**
+ * @psalm-immutable
+ */
 final class ResultTypeDocumentWrapper implements TypeDocumentWrapper
 {
+    /**
+     * @psalm-pure
+     */
     #[Override]
     public function wrap(TypeDocument $typeDocument): TypeDocument
     {

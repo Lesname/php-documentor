@@ -19,6 +19,9 @@ use LesDocumentor\Route\Document\RouteDocument;
 use LesDocumentor\Type\OpenApiTypeDocumentor;
 use LesDocumentor\Route\Document\Property\Exception\InvalidResponseCode;
 
+/**
+ * @psalm-immutable
+ */
 final class OpenApiRouteDocumentor implements RouteDocumentor
 {
     /**
@@ -29,6 +32,8 @@ final class OpenApiRouteDocumentor implements RouteDocumentor
      * @throws UnexpectedInput
      * @throws TooLong
      * @throws TooShort
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function document(array $route): RouteDocument
@@ -43,10 +48,10 @@ final class OpenApiRouteDocumentor implements RouteDocumentor
         assert(is_array($route[$path]));
         assert(count($route[$path]) === 1);
 
-        $method = array_key_first($route[$path]);
-        assert(is_string($method));
+        $method = Method::from(array_key_first($route[$path]));
 
-        $schema = $route[$path][$method];
+        // @phpstan-ignore-next-line
+        $schema = $route[$path][$method->value];
         assert(is_array($schema));
 
         $deprecated = isset($schema['deprecated']) && $schema['deprecated']
@@ -101,7 +106,8 @@ final class OpenApiRouteDocumentor implements RouteDocumentor
         }
 
         return new RouteDocument(
-            Method::from($method),
+            // @phpstan-ignore-next-line
+            $method,
             new Path($path),
             new Resource($resource),
             $deprecated,

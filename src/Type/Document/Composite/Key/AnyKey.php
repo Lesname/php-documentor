@@ -11,6 +11,9 @@ use Override;
  */
 final class AnyKey implements Key
 {
+    /**
+     * @psalm-pure
+     */
     #[Override]
     public function matches(string $value): bool
     {

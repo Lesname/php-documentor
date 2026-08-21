@@ -11,6 +11,9 @@ use LesDocumentor\Exception\AbstractException;
  */
 final class UnexpectedInput extends AbstractException
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(public readonly string $expected, public readonly mixed $gotten)
     {
         parent::__construct(

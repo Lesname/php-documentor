@@ -13,6 +13,8 @@ final class ResponseCode
 {
     /**
      * @throws InvalidResponseCode
+     *
+     * @psalm-pure
      */
     public function __construct(public readonly int $value)
     {

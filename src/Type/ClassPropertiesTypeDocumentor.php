@@ -21,6 +21,9 @@ final class ClassPropertiesTypeDocumentor extends AbstractClassTypeDocumentor
 {
     private readonly TypeDocumentor $hintTypeDocumentor;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(?TypeDocumentor $hintTypeDocumentor = null)
     {
         $this->hintTypeDocumentor = $hintTypeDocumentor ?? new HintTypeDocumentor($this);

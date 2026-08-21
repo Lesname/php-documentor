@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace LesDocumentor\Route\Document\Property;
 
 use Override;
-use Stringable;
 use RuntimeException;
+use LesValueObject\String\StringValueObject;
+use LesValueObject\String\Exception\TooLong;
+use LesValueObject\String\Exception\TooShort;
 use LesValueObject\String\AbstractStringValueObject;
 use LesDocumentor\Route\Document\Property\Exception\UnprocessableFilename;
 
@@ -20,8 +22,15 @@ final class Path extends AbstractStringValueObject
     /** @var non-empty-string */
     private readonly string $action;
 
+    /**
+     * @throws UnprocessableFilename
+     * @throws TooLong
+     * @throws TooShort
+     *
+     * @psalm-pure
+     */
     #[Override]
-    public function __construct(Stringable|string $string)
+    public function __construct(StringValueObject|string $string)
     {
         $string = (string) $string;
         parent::__construct($string);

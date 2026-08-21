@@ -9,6 +9,9 @@ namespace LesDocumentor\Type\Document;
  */
 final class NumberTypeDocument extends AbstractTypeDocument
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(
         public readonly ?Number\Range $range,
         public readonly float|int|null $multipleOf,

@@ -27,6 +27,9 @@ final class MethodParametersTypeDocumentor implements TypeDocumentor
         $this->hintTypeDocumentor = $hintTypeDocumentor ?? new HintTypeDocumentor(new ClassParametersTypeDocumentor($this));
     }
 
+    /**
+     * @psalm-pure
+     */
     #[Override]
     public function canDocument(mixed $input): bool
     {

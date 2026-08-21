@@ -21,6 +21,9 @@ use ReflectionMethod;
 use LesDocumentor\Type\ClassParametersTypeDocumentor;
 use LesDocumentor\Type\MethodParametersTypeDocumentor;
 
+/**
+ * @psalm-mutable
+ */
 final class LesRouteInputDocumentor implements RouteInputDocumentor
 {
     /**
@@ -31,6 +34,8 @@ final class LesRouteInputDocumentor implements RouteInputDocumentor
      * @throws UnexpectedInput
      * @throws MissingAttribute
      * @throws ReflectionException
+     *
+     * @psalm-impure
      */
     #[Override]
     public function document(array $route): TypeDocument

@@ -9,6 +9,9 @@ namespace LesDocumentor\Type\Document\String;
  */
 final class Length
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(
         public readonly int $minimal,
         public readonly int $maximal,

@@ -14,6 +14,8 @@ final class RouteDocument extends AbstractCompositeValueObject
 {
     /**
      * @param array<int, Property\Response> $responses
+     *
+     * @psalm-pure
      */
     public function __construct(
         public readonly Property\Method $method,

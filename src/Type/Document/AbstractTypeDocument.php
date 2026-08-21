@@ -11,37 +11,53 @@ use Override;
  */
 abstract class AbstractTypeDocument implements TypeDocument
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(
         protected ?string $reference = null,
         protected ?string $description = null,
-    ) {}
+    ) {
+    }
 
+    /**
+     * @psalm-mutation-free
+     *
+     * @psalm-suppress LessSpecificReturnStatement
+     * @psalm-suppress MoreSpecificReturnType
+     */
     #[Override]
     public function withReference(string $reference): static
     {
-        $clone = clone $this;
-        // @phpstan-ignore property.readOnlyByPhpDocAssignNotInConstructor
-        $clone->reference = $reference;
-
-        return $clone;
+        // @phpstan-ignore-next-line
+        return clone($this, ['reference' => $reference]);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getReference(): ?string
     {
         return $this->reference;
     }
 
+    /**
+     * @psalm-mutation-free
+     *
+     * @psalm-suppress LessSpecificReturnStatement
+     * @psalm-suppress MoreSpecificReturnType
+     */
     #[Override]
     public function withDescription(string $description): static
     {
-        $clone = clone $this;
-        // @phpstan-ignore property.readOnlyByPhpDocAssignNotInConstructor
-        $clone->description = $description;
-
-        return $clone;
+        // @phpstan-ignore-next-line
+        return clone($this, ['description' => $description]);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getDescription(): ?string
     {

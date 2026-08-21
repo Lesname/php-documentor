@@ -14,6 +14,9 @@ final class RegexKey implements Key
     public function __construct(public readonly string $pattern)
     {}
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function matches(string $value): bool
     {
