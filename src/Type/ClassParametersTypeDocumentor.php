@@ -30,6 +30,8 @@ final class ClassParametersTypeDocumentor extends AbstractClassTypeDocumentor
      * @throws MissingAttribute
      * @throws UnexpectedInput
      * @throws ReflectionException
+     *
+     * @psalm-impure
      */
     #[Override]
     protected function documentClass(string $class): TypeDocument

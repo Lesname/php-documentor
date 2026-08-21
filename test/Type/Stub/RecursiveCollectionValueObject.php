@@ -34,7 +34,7 @@ final class RecursiveCollectionValueObject extends AbstractCollectionValueObject
     /**
      * @psalm-pure
      */
-    public static function getItemType(): string|array
+    public static function getItemType(): string
     {
         return RecursiveCollectionValueObject::class;
     }

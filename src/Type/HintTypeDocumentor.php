@@ -17,6 +17,9 @@ final class HintTypeDocumentor implements TypeDocumentor
 {
     private readonly TypeDocumentor $builtinTypeDocumentor;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly TypeDocumentor $classDocumentor,
         ?TypeDocumentor $builtinTypeDocumentor = null,
@@ -26,6 +29,8 @@ final class HintTypeDocumentor implements TypeDocumentor
 
     /**
      * @psalm-assert-if-true ReflectionUnionType|ReflectionNamedType $input
+     *
+     * @psalm-pure
      */
     #[Override]
     public function canDocument(mixed $input): bool

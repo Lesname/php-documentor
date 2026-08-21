@@ -14,6 +14,8 @@ final class UnionTypeDocument extends AbstractTypeDocument
 
     /**
      * @param array<TypeDocument> $subTypes
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         array $subTypes,
@@ -40,6 +42,9 @@ final class UnionTypeDocument extends AbstractTypeDocument
         return array_any($this->subTypes, fn($subType) => $subType instanceof NullTypeDocument);
     }
 
+    /**
+     * @psalm-pure
+     */
     public static function nullable(TypeDocument $document, TypeDocument ...$orDocument): self
     {
         return new self(

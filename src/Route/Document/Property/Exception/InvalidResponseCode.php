@@ -11,6 +11,9 @@ use LesDocumentor\Exception\AbstractException;
  */
 final class InvalidResponseCode extends AbstractException
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(public readonly int $responseCode)
     {
         parent::__construct("Invalid response code: {$responseCode}");

@@ -19,12 +19,18 @@ use LesDocumentor\Type\Document\CollectionTypeDocument;
 
 final class BuiltinTypeDocumentor implements TypeDocumentor
 {
+    /**
+     * @psalm-pure
+     */
     #[Override]
     public function canDocument(mixed $input): bool
     {
         return is_string($input);
     }
 
+    /**
+     * @psalm-pure
+     */
     #[Override]
     public function document(mixed $input): TypeDocument
     {

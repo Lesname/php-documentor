@@ -9,6 +9,9 @@ namespace LesDocumentor\Type\Document\Number;
  */
 final class Range
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(
         public readonly float|int $minimal,
         public readonly float|int $maximal,

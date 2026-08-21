@@ -11,9 +11,15 @@ use Override;
  */
 final class ExactKey implements Key
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(public readonly string $value)
     {}
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function matches(string $value): bool
     {

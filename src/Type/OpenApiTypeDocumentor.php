@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use RuntimeException;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
 use LesDocumentor\Type\Exception\UnknownType;
@@ -47,6 +48,9 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
         | self::TYPE_ARRAY
         | self::TYPE_NULL;
 
+    /**
+     * @psalm-pure
+     */
     #[Override]
     public function canDocument(mixed $input): bool
     {
@@ -54,9 +58,14 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
     }
 
     /**
+     * @psalm-mutation-free
+     *
+     * @throws TypeRequired
+     * @throws UnexpectedInput
+     * @throws UnsupportedBehaviour
      * @throws TooLong
      * @throws TooShort
-     * @throws UnexpectedInput
+     * @throws UnknownType
      */
     #[Override]
     public function document(mixed $input): TypeDocument
@@ -75,7 +84,11 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @psalm-suppress MixedArgument
      * @psalm-suppress MixedArgumentTypeCoercion
      *
+     * @psalm-mutation-free
+     *
      * @throws TypeRequired
+     * @throws UnexpectedInput
+     * @throws UnknownType
      * @throws UnsupportedBehaviour
      * @throws TooLong
      * @throws TooShort
@@ -163,6 +176,8 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @throws UnsupportedBehaviour
      * @throws TooLong
      * @throws TooShort
+     *
+     * @psalm-mutation-free
      */
     private function documentUnion(array $subs): TypeDocument
     {
@@ -221,6 +236,8 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
 
     /**
      * @param array<mixed> $schema
+     *
+     * @psalm-mutation-free
      */
     private function documentArray(array $schema): TypeDocument
     {
@@ -248,6 +265,8 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
 
     /**
      * @param array<mixed> $schema
+     *
+     * @psalm-mutation-free
      */
     private function documentObject(array $schema): TypeDocument
     {
@@ -307,21 +326,31 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @throws TooLong
      * @throws TooShort
+     *
+     * @psalm-pure
      */
     private function documentString(array $schema): TypeDocument
     {
         if (isset($schema['enum'])) {
-            assert(is_array($schema['enum']));
+            if (!is_array($schema['enum'])) {
+                throw new RuntimeException();
+            }
 
             // @phpstan-ignore argument.type
             return new EnumTypeDocument($schema['enum']);
         }
 
         $minLength = $schema['minLength'] ?? null;
-        assert(is_int($minLength) || $minLength === null);
+
+        if (!is_int($minLength) && $minLength !== null) {
+            throw new RuntimeException();
+        }
 
         $maxLength = $schema['maxLength'] ?? null;
-        assert(is_int($maxLength) || $maxLength === null);
+
+        if (!is_int($maxLength) && $maxLength !== null) {
+            throw new RuntimeException();
+        }
 
         return new StringTypeDocument(
             $minLength !== null && $maxLength !== null
@@ -338,14 +367,23 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
 
     /**
      * @param array<mixed> $schema
+     *
+     * @psalm-pure
      */
     private function documentNumber(array $schema): TypeDocument
     {
         $minimum = $schema['minimum'] ?? null;
-        assert(is_float($minimum) || is_int($minimum) || $minimum === null);
+
+        if (!is_float($minimum) && !is_int($minimum) && $minimum !== null) {
+            throw new RuntimeException();
+        }
+
 
         $maximum = $schema['maximum'] ?? null;
-        assert(is_float($maximum) || is_int($maximum) || $maximum === null);
+
+        if (!is_float($maximum) && !is_int($maximum) && $maximum !== null) {
+            throw new RuntimeException();
+        }
 
         $multipleOf = isset($schema['multipleOf']) && (is_int($schema['multipleOf']) || is_float($schema['multipleOf']))
             ? $schema['multipleOf']

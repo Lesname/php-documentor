@@ -14,6 +14,8 @@ use ReflectionProperty;
 
 /**
  * @internal
+ *
+ * @psalm-mutable
  */
 final class AttributeHelper
 {
@@ -24,6 +26,8 @@ final class AttributeHelper
      * @template T
      *
      * @return array<T>
+     *
+     * @psalm-mutation-free
      */
     public static function getAttributes(ReflectionClass|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase $reflector, string $nameAttribute): array
     {
@@ -42,6 +46,8 @@ final class AttributeHelper
      * @return T
      *
      * @throws MissingAttribute
+     *
+     * @psalm-mutation-free
      */
     public static function getAttribute(ReflectionClass|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase $reflector, string $nameAttribute)
     {
@@ -55,6 +61,8 @@ final class AttributeHelper
     /**
      * @param ReflectionClass<covariant object>|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase $reflector
      * @param class-string $nameAttribute
+     *
+     * @psalm-mutation-free
      */
     public static function hasAttribute(ReflectionClass|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase $reflector, string $nameAttribute): bool
     {

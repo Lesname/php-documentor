@@ -9,11 +9,23 @@ namespace LesDocumentor\Type\Document;
  */
 interface TypeDocument
 {
+    /**
+     * @psalm-pure
+     */
     public function withReference(string $reference): static;
 
+    /**
+     * @psalm-pure
+     */
     public function getReference(): ?string;
 
+    /**
+     * @psalm-pure
+     */
     public function withDescription(string $description): static;
 
+    /**
+     * @psalm-pure
+     */
     public function getDescription(): ?string;
 }

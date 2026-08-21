@@ -8,12 +8,16 @@ use Attribute;
 
 /**
  * Attribute to mark specified keys as internal provided
+ *
+ * @psalm-immutable
  */
 #[Attribute(Attribute::TARGET_CLASS)]
 final class DocInputProvided
 {
     /**
      * @param array<string> $keys
+     *
+     * @psalm-mutation-free
      */
     public function __construct(public readonly array $keys)
     {}

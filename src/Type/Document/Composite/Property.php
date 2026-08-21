@@ -14,6 +14,8 @@ final class Property
 {
     /**
      * @param object|string|int|bool|null|array<mixed>|float $default
+     *
+     * @psalm-pure
      */
     public function __construct(
         public readonly Key $key,

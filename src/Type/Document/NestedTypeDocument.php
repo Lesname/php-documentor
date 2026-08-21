@@ -9,7 +9,13 @@ namespace LesDocumentor\Type\Document;
  */
 interface NestedTypeDocument extends TypeDocument
 {
+    /**
+     * @psalm-pure
+     */
     public function getMaxDepth(): ?int;
 
+    /**
+     * @psalm-pure
+     */
     public function withMaxDepth(int $maxDepth): static;
 }

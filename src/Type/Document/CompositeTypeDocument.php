@@ -15,6 +15,8 @@ final class CompositeTypeDocument extends AbstractNestedTypeDocument
 
     /**
      * @param array<Composite\Property> $properties
+     *
+     * @psalm-pure
      */
     public function __construct(
         public readonly array $properties,
