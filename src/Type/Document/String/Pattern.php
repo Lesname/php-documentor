@@ -21,9 +21,6 @@ final class Pattern extends AbstractStringValueObject
         return 3;
     }
 
-    /**
-     * @psalm-pure
-     */
     #[Override]
     public static function getMaximumLength(): int
     {

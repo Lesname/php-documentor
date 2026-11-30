@@ -24,7 +24,7 @@ abstract class AbstractNestedTypeDocument extends AbstractTypeDocument implement
     }
 
     /**
-     * @psalm-mutation-free
+     * @psalm-capabilities read-props
      */
     #[Override]
     public function getMaxDepth(): ?int
@@ -33,15 +33,11 @@ abstract class AbstractNestedTypeDocument extends AbstractTypeDocument implement
     }
 
     /**
-     * @psalm-mutation-free
-     *
-     * @psalm-suppress LessSpecificReturnStatement
-     * @psalm-suppress MoreSpecificReturnType
+     * @psalm-capabilities read-props
      */
     #[Override]
     public function withMaxDepth(int $maxDepth): static
     {
-        // @phpstan-ignore-next-line
         return clone($this, ['maxDepth' => $maxDepth]);
     }
 }

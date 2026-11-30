@@ -32,7 +32,10 @@ final class Path extends AbstractStringValueObject
     #[Override]
     public function __construct(StringValueObject|string $string)
     {
-        $string = (string) $string;
+        if ($string instanceof StringValueObject) {
+            $string = $string->value;
+        }
+
         parent::__construct($string);
 
         $pathParts = explode('/', $string);

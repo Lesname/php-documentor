@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           tools: composer
       - uses: actions/checkout@v7
       - name: Cache vendor folder
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           tools: composer
       - name: Retrieve cached vendor folder
         uses: actions/cache@v6
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           tools: composer
       - name: Retrieve cached vendor folder
         uses: actions/cache@v6
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           tools: composer
       - name: Retrieve cached vendor folder
         uses: actions/cache@v6
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           tools: composer
       - name: Retrieve cached vendor folder
         uses: actions/cache@v6

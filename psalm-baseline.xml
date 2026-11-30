@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.0-beta19@7e751c06a756fa64dc4c759c09fe4a173afcb433">
-  <file src="src/Helper/AttributeHelper.php">
-    <UndefinedDocblockClass>
-      <code><![CDATA[ReflectionClass<covariant object>|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase]]></code>
-      <code><![CDATA[ReflectionClass<covariant object>|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase]]></code>
-      <code><![CDATA[ReflectionClass<covariant object>|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase]]></code>
-    </UndefinedDocblockClass>
-  </file>
+<files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
   <file src="src/Route/Document/Property/Path.php">
     <InvalidOverride>
       <code><![CDATA[#[Override]]]></code>
@@ -15,52 +8,17 @@
       <code><![CDATA[$resource]]></code>
     </PropertyTypeCoercion>
   </file>
-  <file src="src/Route/Input/LesRouteInputDocumentor.php">
-    <ArgumentTypeCoercion>
-      <code><![CDATA[$class]]></code>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$handler]]></code>
-    </ArgumentTypeCoercion>
-  </file>
-  <file src="src/Route/LesRouteDocumentor.php">
-    <ArgumentTypeCoercion>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$proxyClass]]></code>
-      <code><![CDATA[$proxyClass]]></code>
-      <code><![CDATA[new ReflectionClass($attribute->class)]]></code>
-    </ArgumentTypeCoercion>
-  </file>
-  <file src="src/Type/AbstractClassTypeDocumentor.php">
-    <InvalidArgument>
-      <code><![CDATA[$refClass]]></code>
-      <code><![CDATA[$refClass]]></code>
-      <code><![CDATA[$refClass]]></code>
-      <code><![CDATA[$refClass]]></code>
-      <code><![CDATA[$reflector]]></code>
-      <code><![CDATA[$reflector]]></code>
-    </InvalidArgument>
-  </file>
-  <file src="src/Type/ClassParametersTypeDocumentor.php">
-    <ArgumentTypeCoercion>
-      <code><![CDATA[$classReflected]]></code>
-      <code><![CDATA[$classReflected]]></code>
-    </ArgumentTypeCoercion>
-  </file>
-  <file src="src/Type/ClassPropertiesTypeDocumentor.php">
-    <ArgumentTypeCoercion>
-      <code><![CDATA[$reflector]]></code>
-      <code><![CDATA[$reflector]]></code>
-    </ArgumentTypeCoercion>
+  <file src="src/Type/Document/String/Pattern.php">
+    <ImmutableDependency>
+      <code><![CDATA[Pattern]]></code>
+    </ImmutableDependency>
   </file>
   <file src="src/Type/OpenApiTypeDocumentor.php">
     <MixedAssignment>
       <code><![CDATA[$propSchema]]></code>
     </MixedAssignment>
+    <TypeDoesNotContainType>
+      <code><![CDATA[($bitTypes & self::TYPE_ANY) === self::TYPE_ANY]]></code>
+    </TypeDoesNotContainType>
   </file>
 </files>
