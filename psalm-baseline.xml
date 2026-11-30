@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
   <file src="src/Route/Document/Property/Path.php">
-    <ImmutableDependency>
-      <code><![CDATA[Path]]></code>
-    </ImmutableDependency>
     <InvalidOverride>
       <code><![CDATA[#[Override]]]></code>
     </InvalidOverride>
@@ -11,14 +8,8 @@
       <code><![CDATA[$resource]]></code>
     </PropertyTypeCoercion>
   </file>
-  <file src="src/Route/Document/Property/Resource.php">
-    <ImmutableDependency>
-      <code><![CDATA[Resource]]></code>
-    </ImmutableDependency>
-  </file>
   <file src="src/Type/Document/String/Pattern.php">
     <ImmutableDependency>
-      <code><![CDATA[Pattern]]></code>
       <code><![CDATA[Pattern]]></code>
     </ImmutableDependency>
   </file>

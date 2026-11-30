@@ -209,7 +209,7 @@ final class LesRouteDocumentorTest extends TestCase
 
         $id = new Identifier('35670141-bda3-460a-aa2b-3a1f868da8e0');
         $page = new Page(1);
-        $on = MilliTimestamp::now();
+        $on = new MilliTimestamp(2);
 
         $event = new class ($id, $page, $on) {
             public function __construct(

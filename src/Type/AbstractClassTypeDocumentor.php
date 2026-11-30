@@ -38,7 +38,7 @@ use LesDocumentor\Type\Document\Composite\Discriminator;
 use LesValueObject\Composite\DynamicCompositeValueObject;
 use LesValueObject\Composite\Signature\SignatureCompositeValueObject;
 use LesValueObject\String\Format\AbstractRegexStringFormatValueObject;
-use LesValueObject\Composite\AbstractDiscriminatorCompositeValueObject;
+use LesValueObject\Composite\Discriminator\DiscriminatorCompositeValueObject;
 
 abstract class AbstractClassTypeDocumentor implements TypeDocumentor
 {
@@ -79,7 +79,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
             is_subclass_of($input, CollectionValueObject::class) => $this->documentCollectionValueObject($input),
             is_subclass_of($input, BackedEnum::class) => $this->documentEnum($input),
             is_subclass_of($input, SignatureCompositeValueObject::class) => $this->documentSignatureValueValueObject($input),
-            is_subclass_of($input, AbstractDiscriminatorCompositeValueObject::class) => $this->documentDiscriminatorComposite($input),
+            is_subclass_of($input, DiscriminatorCompositeValueObject::class) => $this->documentDiscriminatorComposite($input),
             default => $this->documentClass($input),
         };
     }
@@ -220,7 +220,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
     }
 
     /**
-     * @param class-string<AbstractDiscriminatorCompositeValueObject> $class
+     * @param class-string<DiscriminatorCompositeValueObject> $class
      *
      * @psalm-impure
      */
