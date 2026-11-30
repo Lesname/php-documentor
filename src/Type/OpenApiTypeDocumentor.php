@@ -81,8 +81,6 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @param array<mixed> $schema
      *
      * @psalm-suppress MixedAssignment
-     * @psalm-suppress MixedArgument
-     * @psalm-suppress MixedArgumentTypeCoercion
      *
      * @psalm-mutation-free
      *
