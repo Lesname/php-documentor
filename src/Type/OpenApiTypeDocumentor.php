@@ -32,15 +32,15 @@ use LesDocumentor\Type\Document\Composite\Key\RegexKey;
 
 final class OpenApiTypeDocumentor implements TypeDocumentor
 {
-    private const TYPE_STRING = 1;
-    private const TYPE_INT = 2;
-    private const TYPE_NUMBER = 4;
-    private const TYPE_BOOL = 8;
-    private const TYPE_OBJECT = 16;
-    private const TYPE_ARRAY = 32;
-    private const TYPE_NULL = 64;
+    private const int TYPE_STRING = 1;
+    private const int TYPE_INT = 2;
+    private const int TYPE_NUMBER = 4;
+    private const int TYPE_BOOL = 8;
+    private const int TYPE_OBJECT = 16;
+    private const int TYPE_ARRAY = 32;
+    private const int TYPE_NULL = 64;
 
-    private const TYPE_ANY = self::TYPE_STRING
+    private const int TYPE_ANY = self::TYPE_STRING
         | self::TYPE_INT
         | self::TYPE_NUMBER
         | self::TYPE_BOOL

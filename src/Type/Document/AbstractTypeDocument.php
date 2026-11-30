@@ -21,20 +21,16 @@ abstract class AbstractTypeDocument implements TypeDocument
     }
 
     /**
-     * @psalm-mutation-free
-     *
-     * @psalm-suppress LessSpecificReturnStatement
-     * @psalm-suppress MoreSpecificReturnType
+     * @psalm-capabilities read-props
      */
     #[Override]
     public function withReference(string $reference): static
     {
-        // @phpstan-ignore-next-line
         return clone($this, ['reference' => $reference]);
     }
 
     /**
-     * @psalm-mutation-free
+     * @psalm-capabilities read-props
      */
     #[Override]
     public function getReference(): ?string
@@ -43,15 +39,11 @@ abstract class AbstractTypeDocument implements TypeDocument
     }
 
     /**
-     * @psalm-mutation-free
-     *
-     * @psalm-suppress LessSpecificReturnStatement
-     * @psalm-suppress MoreSpecificReturnType
+     * @psalm-capabilities read-props
      */
     #[Override]
     public function withDescription(string $description): static
     {
-        // @phpstan-ignore-next-line
         return clone($this, ['description' => $description]);
     }
 

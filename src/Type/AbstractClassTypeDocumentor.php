@@ -118,8 +118,6 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
 
     /**
      * @param class-string<BackedEnum> $class
-     *
-     * @psalm-mutation-free
      */
     protected function documentEnum(string $class): TypeDocument
     {
@@ -147,8 +145,6 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      *
      * @throws MissingAttribute
      * @throws ReflectionException
-     *
-     * @psalm-mutation-free
      */
     protected function documentNumberValueObject(string $class): TypeDocument
     {
@@ -176,8 +172,6 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      * @throws TooShort
      * @throws MissingAttribute
      * @throws ReflectionException
-     *
-     * @psalm-mutation-free
      */
     protected function documentStringValueObject(string $class): TypeDocument
     {

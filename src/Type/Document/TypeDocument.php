@@ -10,22 +10,22 @@ namespace LesDocumentor\Type\Document;
 interface TypeDocument
 {
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function withReference(string $reference): static;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function getReference(): ?string;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function withDescription(string $description): static;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function getDescription(): ?string;
 }
