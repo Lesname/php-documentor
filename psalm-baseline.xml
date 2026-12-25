@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
+<files psalm-version="7.52.0@3faa0bb8e358d7d6ffbbbc497bf350ce1093364e">
   <file src="src/Route/Document/Property/Path.php">
     <InvalidOverride>
       <code><![CDATA[#[Override]]]></code>
@@ -12,13 +12,5 @@
     <ImmutableDependency>
       <code><![CDATA[Pattern]]></code>
     </ImmutableDependency>
-  </file>
-  <file src="src/Type/OpenApiTypeDocumentor.php">
-    <MixedAssignment>
-      <code><![CDATA[$propSchema]]></code>
-    </MixedAssignment>
-    <TypeDoesNotContainType>
-      <code><![CDATA[($bitTypes & self::TYPE_ANY) === self::TYPE_ANY]]></code>
-    </TypeDoesNotContainType>
   </file>
 </files>
