@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use NoDiscard;
 use ReflectionClass;
 use ReflectionProperty;
 use LesDocumentor\Helper\AttributeHelper;
@@ -33,6 +34,7 @@ final class ClassPropertiesTypeDocumentor extends AbstractClassTypeDocumentor
      * @param class-string $class
      */
     #[Override]
+    #[NoDiscard]
     protected function documentClass(string $class): TypeDocument
     {
         return (new ReflectionClass(CompositeTypeDocument::class))

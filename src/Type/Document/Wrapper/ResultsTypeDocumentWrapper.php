@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type\Document\Wrapper;
 
 use Override;
+use NoDiscard;
 use LesDocumentor\Type\Document\Composite\Property;
 use LesDocumentor\Type\Document\CompositeTypeDocument;
 use LesDocumentor\Type\Document\Number\Range;
@@ -21,6 +22,7 @@ final class ResultsTypeDocumentWrapper implements TypeDocumentWrapper
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function wrap(TypeDocument $typeDocument): TypeDocument
     {
         return new CompositeTypeDocument(

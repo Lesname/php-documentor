@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use NoDiscard;
 use RuntimeException;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
@@ -52,6 +53,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function canDocument(mixed $input): bool
     {
         return is_array($input);
@@ -68,6 +70,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @throws UnknownType
      */
     #[Override]
+    #[NoDiscard]
     public function document(mixed $input): TypeDocument
     {
         if (!is_array($input)) {
@@ -81,8 +84,6 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @param array<mixed> $schema
      *
      * @psalm-suppress MixedAssignment
-     * @psalm-suppress MixedArgument
-     * @psalm-suppress MixedArgumentTypeCoercion
      *
      * @psalm-mutation-free
      *
@@ -93,6 +94,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @throws TooLong
      * @throws TooShort
      */
+    #[NoDiscard]
     private function documentType(array $schema): TypeDocument
     {
         if (isset($schema['$ref'])) {
@@ -133,7 +135,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
         } elseif (is_string($schema['type'])) {
             $type = $schema['type'];
         } elseif (is_array($schema['type'])) {
-            $nullable = in_array('null', $schema['type']);
+            $nullable = in_array('null', $schema['type'], true);
             $types = array_values(
                 array_filter(
                     $schema['type'],
@@ -179,6 +181,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function documentUnion(array $subs): TypeDocument
     {
         $toDocTypes = [];
@@ -239,6 +242,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function documentArray(array $schema): TypeDocument
     {
         $minItems = $schema['minItems'] ?? null;
@@ -268,6 +272,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function documentObject(array $schema): TypeDocument
     {
         $extraProperties = $schema['additionalProperties'] ?? false;
@@ -299,7 +304,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
                     $properties[] = new Property(
                         new $propertyKeyClass($key),
                         $this->document($propSchema),
-                        in_array($key, $required) && $propertyKey === 'properties',
+                        in_array($key, $required, true) && $propertyKey === 'properties',
                         $default,
                         isset($propSchema['deprecated']) && $propSchema['deprecated'],
                     );
@@ -329,6 +334,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function documentString(array $schema): TypeDocument
     {
         if (isset($schema['enum'])) {
@@ -370,6 +376,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function documentNumber(array $schema): TypeDocument
     {
         $minimum = $schema['minimum'] ?? null;

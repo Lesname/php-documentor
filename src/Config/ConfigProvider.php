@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesDocumentor\Config;
 
+use NoDiscard;
 use LesDocumentor\Route\RouteDocumentor;
 use LesDocumentor\Route\LesRouteDocumentor;
 use LesDocumentor\Route\Input\RouteInputDocumentor;
@@ -19,6 +20,7 @@ final class ConfigProvider
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public function __invoke(): array
     {
         return [

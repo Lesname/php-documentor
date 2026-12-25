@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace LesDocumentor\Route;
 
 use Override;
+use NoDiscard;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
+use LesDocumentor\Type\Exception\UnknownType;
+use LesDocumentor\Type\Exception\TypeRequired;
 use LesDocumentor\Route\Document\Property\Method;
 use LesDocumentor\Type\Exception\UnexpectedInput;
 use LesDocumentor\Route\Document\Property\Resource;
@@ -14,10 +17,12 @@ use LesDocumentor\Route\Exception\CannotHandleRoute;
 use LesDocumentor\Route\Document\Property\Deprecated;
 use LesDocumentor\Route\Document\Property\Path;
 use LesDocumentor\Route\Document\Property\Response;
+use LesDocumentor\Type\Exception\UnsupportedBehaviour;
 use LesDocumentor\Route\Document\Property\ResponseCode;
 use LesDocumentor\Route\Document\RouteDocument;
 use LesDocumentor\Type\OpenApiTypeDocumentor;
 use LesDocumentor\Route\Document\Property\Exception\InvalidResponseCode;
+use LesDocumentor\Route\Document\Property\Exception\UnprocessableFilename;
 
 /**
  * @psalm-immutable
@@ -27,15 +32,20 @@ final class OpenApiRouteDocumentor implements RouteDocumentor
     /**
      * @param array<mixed> $route
      *
+     * @psalm-mutation-free
+     *
      * @throws CannotHandleRoute
+     * @throws UnprocessableFilename
      * @throws InvalidResponseCode
-     * @throws UnexpectedInput
      * @throws TooLong
      * @throws TooShort
-     *
-     * @psalm-mutation-free
+     * @throws UnexpectedInput
+     * @throws TypeRequired
+     * @throws UnknownType
+     * @throws UnsupportedBehaviour
      */
     #[Override]
+    #[NoDiscard]
     public function document(array $route): RouteDocument
     {
         if (count($route) !== 1) {

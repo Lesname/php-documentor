@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesDocumentor\Helper;
 
+use NoDiscard;
 use ReflectionMethod;
 use ReflectionEnumBackedCase;
 use LesDocumentor\Route\Exception\MissingAttribute;
@@ -27,6 +28,7 @@ final class AttributeHelper
      *
      * @return array<T>
      */
+    #[NoDiscard]
     public static function getAttributes(ReflectionClass|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase $reflector, string $nameAttribute): array
     {
         return array_map(
@@ -45,6 +47,7 @@ final class AttributeHelper
      *
      * @throws MissingAttribute
      */
+    #[NoDiscard]
     public static function getAttribute(ReflectionClass|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase $reflector, string $nameAttribute)
     {
         foreach ($reflector->getAttributes($nameAttribute) as $attribute) {
@@ -58,6 +61,7 @@ final class AttributeHelper
      * @param ReflectionClass<covariant object>|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase $reflector
      * @param class-string $nameAttribute
      */
+    #[NoDiscard]
     public static function hasAttribute(ReflectionClass|ReflectionProperty|ReflectionParameter|ReflectionMethod|ReflectionEnumBackedCase $reflector, string $nameAttribute): bool
     {
         return count($reflector->getAttributes($nameAttribute)) > 0;

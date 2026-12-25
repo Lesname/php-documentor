@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Route\Input;
 
 use Override;
+use NoDiscard;
 use LesDocumentor\Helper\AttributeHelper;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
@@ -38,6 +39,7 @@ final class LesRouteInputDocumentor implements RouteInputDocumentor
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function document(array $route): TypeDocument
     {
         assert(isset($route['middleware']) && is_string($route['middleware']) && class_exists($route['middleware']));
@@ -92,8 +94,13 @@ final class LesRouteInputDocumentor implements RouteInputDocumentor
     /**
      * @param ReflectionClass<object> $class
      *
+     * @throws TooLong
+     * @throws TooShort
+     * @throws UnexpectedInput
      * @throws MissingAttribute
+     * @throws ReflectionException
      */
+    #[NoDiscard]
     private function documentDocInput(ReflectionClass $class): CompositeTypeDocument
     {
         $attribute = AttributeHelper::getAttribute($class, DocInput::class);
@@ -110,6 +117,7 @@ final class LesRouteInputDocumentor implements RouteInputDocumentor
      * @throws MissingAttribute
      * @throws ReflectionException
      */
+    #[NoDiscard]
     private function documentValueObject(string $valueObject): CompositeTypeDocument
     {
         $objInputDocumentor = new ClassParametersTypeDocumentor();

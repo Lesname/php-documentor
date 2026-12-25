@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use NoDiscard;
 use ReflectionClass;
 use ReflectionParameter;
 use LesDocumentor\Helper\AttributeHelper;
@@ -31,6 +32,7 @@ final class MethodParametersTypeDocumentor implements TypeDocumentor
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function canDocument(mixed $input): bool
     {
         return $input instanceof ReflectionMethod;
@@ -40,6 +42,7 @@ final class MethodParametersTypeDocumentor implements TypeDocumentor
      * @throws UnexpectedInput
      */
     #[Override]
+    #[NoDiscard]
     public function document(mixed $input): TypeDocument
     {
         if (!$input instanceof ReflectionMethod) {
@@ -69,6 +72,7 @@ final class MethodParametersTypeDocumentor implements TypeDocumentor
      * @throws UnexpectedInput
      * @throws UnknownParameterType
      */
+    #[NoDiscard]
     private function documentParameter(ReflectionParameter $parameter): Property
     {
         $type = $parameter->getType();

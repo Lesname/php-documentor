@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type\Document;
 
 use Override;
+use NoDiscard;
 
 /**
  * @psalm-immutable
@@ -27,6 +28,7 @@ abstract class AbstractNestedTypeDocument extends AbstractTypeDocument implement
      * @psalm-capabilities read-props
      */
     #[Override]
+    #[NoDiscard]
     public function getMaxDepth(): ?int
     {
         return $this->maxDepth;
@@ -36,6 +38,7 @@ abstract class AbstractNestedTypeDocument extends AbstractTypeDocument implement
      * @psalm-capabilities read-props
      */
     #[Override]
+    #[NoDiscard]
     public function withMaxDepth(int $maxDepth): static
     {
         return clone($this, ['maxDepth' => $maxDepth]);

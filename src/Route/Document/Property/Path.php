@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Route\Document\Property;
 
 use Override;
+use NoDiscard;
 use RuntimeException;
 use LesValueObject\String\StringValueObject;
 use LesValueObject\String\Exception\TooLong;
@@ -65,6 +66,7 @@ final class Path extends AbstractStringValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMinimumLength(): int
     {
         return 1;
@@ -74,6 +76,7 @@ final class Path extends AbstractStringValueObject
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public static function getMaximumLength(): int
     {
         return 255;
@@ -82,6 +85,7 @@ final class Path extends AbstractStringValueObject
     /**
      * @return non-empty-string
      */
+    #[NoDiscard]
     public function getResource(): string
     {
         return $this->resource;
@@ -90,6 +94,7 @@ final class Path extends AbstractStringValueObject
     /**
      * @return non-empty-string
      */
+    #[NoDiscard]
     public function getAction(): string
     {
         return $this->action;
