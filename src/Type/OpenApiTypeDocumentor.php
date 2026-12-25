@@ -131,7 +131,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
         } elseif (is_string($schema['type'])) {
             $type = $schema['type'];
         } elseif (is_array($schema['type'])) {
-            $nullable = in_array('null', $schema['type']);
+            $nullable = in_array('null', $schema['type'], true);
             $types = array_values(
                 array_filter(
                     $schema['type'],
@@ -297,7 +297,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
                     $properties[] = new Property(
                         new $propertyKeyClass($key),
                         $this->document($propSchema),
-                        in_array($key, $required) && $propertyKey === 'properties',
+                        in_array($key, $required, true) && $propertyKey === 'properties',
                         $default,
                         isset($propSchema['deprecated']) && $propSchema['deprecated'],
                     );
