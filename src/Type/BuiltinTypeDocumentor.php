@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use NoDiscard;
 use LesDocumentor\Type\Document\TypeDocument;
 use LesDocumentor\Type\Document\Number\Range;
 use LesDocumentor\Type\Document\AnyTypeDocument;
@@ -32,6 +33,7 @@ final class BuiltinTypeDocumentor implements TypeDocumentor
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function document(mixed $input): TypeDocument
     {
         if (!is_string($input)) {

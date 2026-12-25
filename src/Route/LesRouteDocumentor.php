@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Route;
 
 use Override;
+use NoDiscard;
 use LesValueObject\Composite\Paginate;
 use LesDocumentor\Helper\AttributeHelper;
 use LesValueObject\String\Exception\TooLong;
@@ -40,6 +41,7 @@ use ReflectionMethod;
 use ReflectionNamedType;
 use Traversable;
 use LesDocumentor\Route\Document\Property\Exception\InvalidResponseCode;
+use LesDocumentor\Route\Document\Property\Exception\UnprocessableFilename;
 
 /**
  * @psalm-mutable
@@ -51,15 +53,19 @@ final class LesRouteDocumentor implements RouteDocumentor
     /**
      * @param array<mixed> $route
      *
-     * @return RouteDocument
-     * @throws TooLong
-     * @throws TooShort
+     * @psalm-impure
+     *
+     * @throws UnprocessableFilename
+     * @throws InvalidResponseCode
      * @throws MissingAttribute
      * @throws ReflectionException
-     *
-     * @psalm-impure
+     * @throws TooLong
+     * @throws TooShort
+     * @throws UnexpectedInput
+     * @throws UnknownBuiltin
      */
     #[Override]
+    #[NoDiscard]
     public function document(array $route): RouteDocument
     {
         assert(isset($route['path']) && is_string($route['path']));
@@ -95,6 +101,7 @@ final class LesRouteDocumentor implements RouteDocumentor
      *
      * @psalm-external-mutation-free
      */
+    #[NoDiscard]
     public function getRouteInputDocumentor(): RouteInputDocumentor
     {
         return $this->routeInputDocumentor ??= new LesRouteInputDocumentor();
@@ -115,6 +122,7 @@ final class LesRouteDocumentor implements RouteDocumentor
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     private function documentResponses(array $route): array
     {
         assert(isset($route['middleware']) && is_string($route['middleware']) && class_exists($route['middleware']));

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace LesDocumentor\Type\Document;
 
+use NoDiscard;
+
 /**
  * @psalm-immutable
  */
@@ -37,6 +39,7 @@ final class UnionTypeDocument extends AbstractTypeDocument
         $this->subTypes = $normalizedSubTypes;
     }
 
+    #[NoDiscard]
     public function containsNull(): bool
     {
         return array_any($this->subTypes, fn($subType) => $subType instanceof NullTypeDocument);
@@ -45,6 +48,7 @@ final class UnionTypeDocument extends AbstractTypeDocument
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function nullable(TypeDocument $document, TypeDocument ...$orDocument): self
     {
         return new self(

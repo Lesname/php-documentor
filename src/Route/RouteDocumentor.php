@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesDocumentor\Route;
 
+use NoDiscard;
 use LesDocumentor\Route\Document\RouteDocument;
 
 /**
@@ -16,5 +17,6 @@ interface RouteDocumentor
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function document(array $route): RouteDocument;
 }

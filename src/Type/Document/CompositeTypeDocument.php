@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesDocumentor\Type\Document;
 
+use NoDiscard;
 use LesDocumentor\Type\Document\Composite\Discriminator;
 
 /**
@@ -29,6 +30,7 @@ final class CompositeTypeDocument extends AbstractNestedTypeDocument
         $this->discriminator = null;
     }
 
+    #[NoDiscard]
     public function withDiscriminator(?Discriminator $discriminator): self
     {
         $new = clone $this;

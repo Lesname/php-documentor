@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use NoDiscard;
 use LesDocumentor\Helper\AttributeHelper;
 use LesDocumentor\Type\Attribute\DocMaxDepth;
 use LesDocumentor\Type\Exception\UnexpectedInput;
@@ -34,6 +35,7 @@ final class ClassParametersTypeDocumentor extends AbstractClassTypeDocumentor
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     protected function documentClass(string $class): TypeDocument
     {
         $classReflected = new ReflectionClass($class);

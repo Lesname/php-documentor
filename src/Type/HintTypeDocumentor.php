@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use NoDiscard;
 use ReflectionType;
 use ReflectionUnionType;
 use ReflectionNamedType;
@@ -33,6 +34,7 @@ final class HintTypeDocumentor implements TypeDocumentor
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function canDocument(mixed $input): bool
     {
         return $input instanceof ReflectionUnionType || $input instanceof ReflectionNamedType;
@@ -43,6 +45,7 @@ final class HintTypeDocumentor implements TypeDocumentor
      * @throws UnexpectedInput
      */
     #[Override]
+    #[NoDiscard]
     public function document(mixed $input): TypeDocument
     {
         if (!$input instanceof ReflectionType) {
@@ -60,6 +63,7 @@ final class HintTypeDocumentor implements TypeDocumentor
      * @throws ReflectionTypeNotSupported
      * @throws UnexpectedInput
      */
+    #[NoDiscard]
     private function documentUnion(ReflectionUnionType $union): TypeDocument
     {
         return new UnionTypeDocument(
@@ -73,6 +77,7 @@ final class HintTypeDocumentor implements TypeDocumentor
     /**
      * @throws UnexpectedInput
      */
+    #[NoDiscard]
     protected function documentNamed(ReflectionNamedType $named): TypeDocument
     {
         $typeDocument = $named->isBuiltin()

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use NoDiscard;
 use BackedEnum;
 use ReflectionClass;
 use RuntimeException;
@@ -63,6 +64,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function document(mixed $input): TypeDocument
     {
         if (!$this->canDocument($input)) {
@@ -89,6 +91,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      *
      * @throws ReflectionException
      */
+    #[NoDiscard]
     protected function documentCollectionValueObject(string $class): TypeDocument
     {
         return (new ReflectionClass(CollectionTypeDocument::class))
@@ -119,6 +122,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
     /**
      * @param class-string<BackedEnum> $class
      */
+    #[NoDiscard]
     protected function documentEnum(string $class): TypeDocument
     {
         $cases = [];
@@ -146,6 +150,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      * @throws MissingAttribute
      * @throws ReflectionException
      */
+    #[NoDiscard]
     protected function documentNumberValueObject(string $class): TypeDocument
     {
         $refClass = new ReflectionClass($class);
@@ -173,6 +178,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      * @throws MissingAttribute
      * @throws ReflectionException
      */
+    #[NoDiscard]
     protected function documentStringValueObject(string $class): TypeDocument
     {
         $refClass = new ReflectionClass($class);
@@ -206,6 +212,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     protected function documentSignatureValueValueObject(string $class): TypeDocument
     {
         return new CompositeTypeDocument(
@@ -224,6 +231,7 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     protected function documentDiscriminatorComposite(string $class): TypeDocument
     {
         $document = $this->documentClass($class);
@@ -246,5 +254,6 @@ abstract class AbstractClassTypeDocumentor implements TypeDocumentor
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     abstract protected function documentClass(string $class): TypeDocument;
 }

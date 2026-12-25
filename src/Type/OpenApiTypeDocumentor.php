@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesDocumentor\Type;
 
 use Override;
+use NoDiscard;
 use RuntimeException;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
@@ -52,6 +53,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function canDocument(mixed $input): bool
     {
         return is_array($input);
@@ -68,6 +70,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @throws UnknownType
      */
     #[Override]
+    #[NoDiscard]
     public function document(mixed $input): TypeDocument
     {
         if (!is_array($input)) {
@@ -91,6 +94,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      * @throws TooLong
      * @throws TooShort
      */
+    #[NoDiscard]
     private function documentType(array $schema): TypeDocument
     {
         if (isset($schema['$ref'])) {
@@ -177,6 +181,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function documentUnion(array $subs): TypeDocument
     {
         $toDocTypes = [];
@@ -237,6 +242,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function documentArray(array $schema): TypeDocument
     {
         $minItems = $schema['minItems'] ?? null;
@@ -266,6 +272,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function documentObject(array $schema): TypeDocument
     {
         $extraProperties = $schema['additionalProperties'] ?? false;
@@ -327,6 +334,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function documentString(array $schema): TypeDocument
     {
         if (isset($schema['enum'])) {
@@ -368,6 +376,7 @@ final class OpenApiTypeDocumentor implements TypeDocumentor
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function documentNumber(array $schema): TypeDocument
     {
         $minimum = $schema['minimum'] ?? null;
